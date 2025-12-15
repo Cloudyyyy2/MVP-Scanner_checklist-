@@ -10,4 +10,4 @@ const nextConfig = {
     reactStrictMode: false, // Strict mode can cause double-invocations in dev which confuses Tesseract worker init
 };
 
-module.exports = withPWA(nextConfig);
+module.exports = nextConfig;

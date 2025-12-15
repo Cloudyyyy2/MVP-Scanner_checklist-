@@ -1,6 +1,5 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import Script from 'next/script';
 
 export default function CameraInterface({ onScan, onClose }) {
     const videoRef = useRef(null);
@@ -37,7 +36,12 @@ export default function CameraInterface({ onScan, onClose }) {
     };
 
     const handleCapture = async () => {
-        if (!videoRef.current || !canvasRef.current || !window.Tesseract) return;
+        if (!videoRef.current || !canvasRef.current) return;
+
+        if (!window.Tesseract) {
+            alert("OCR Engine not loaded yet. Please wait a moment and try again.");
+            return;
+        }
 
         setInitializing(true);
         const video = videoRef.current;
@@ -80,7 +84,7 @@ export default function CameraInterface({ onScan, onClose }) {
 
     return (
         <section className="camera-section">
-            <Script src="/libs/tesseract.min.js" strategy="beforeInteractive" />
+
 
             <div className="camera-container">
                 <video ref={videoRef} autoPlay playsInline></video>

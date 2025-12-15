@@ -1,4 +1,5 @@
 import './globals.css';
+import Script from 'next/script';
 
 export const metadata = {
   title: 'Smart Checklist PWA',
@@ -11,7 +12,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Script src="/libs/tesseract.min.js" strategy="beforeInteractive" />
+        {children}
+      </body>
     </html>
   );
 }
